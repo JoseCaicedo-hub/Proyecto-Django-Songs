@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Canciones</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <!-- NAVBAR -->
+    <nav class="bg-gray-900 text-white p-4 flex justify-between items-center">
+        <h1 class="text-xl font-bold">🎵 DjangoSongs</h1>
+
+        <div class="space-x-4">
+
+                <form action="/logout/" method="POST">
+                    <a href="/crear/" class="bg-blue-500 px-4 py-2 rounded hover:bg-blue-600">
+                        + Nueva Canción
+                    </a>
+                    {% csrf_token %}
+                    <button class="bg-red-500 px-4 py-2 rounded hover:bg-red-600 text-white">
+                        Cerrar sesión
+                    </button>
+                </form>
+        </div>
+    </nav>
+
+
+    <!-- CONTENEDOR -->
+    <div class="max-w-6xl mx-auto mt-10 px-6">
+
+        <h2 class="text-3xl font-bold mb-8 text-gray-800">
+            Lista de Canciones
+        </h2>
+
+        <!-- GRID DE CANCIONES -->
+        <div class="grid md:grid-cols-3 gap-6">
+
+            {% for cancion in canciones %}
+
+            <div class="bg-white shadow-lg rounded-xl p-6 hover:shadow-xl transition">
+
+                <h3 class="text-xl font-bold text-gray-800">
+                    {{ cancion.titulo }}
+                </h3>
+
+                <p class="text-gray-600 mt-2">
+                    🎤 <strong>Artista:</strong> {{ cancion.artista }}
+                </p>
+
+                <p class="text-gray-600">
+                    💿 <strong>Álbum:</strong> {{ cancion.album }}
+                </p>
+
+                <p class="text-gray-600">
+                    🎧 <strong>Género:</strong> {{ cancion.genero }}
+                </p>
+
+                <p class="text-sm text-gray-500 mt-3">
+                    Subido por: <strong>{{ cancion.usuario.username }}</strong>
+                </p>
+                <td>
+
+                    <button class="btn btn-warning btn-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editarModal{{ cancion.id }}">
+                    Editar
+                    </button>
+
+                    <button class="btn btn-danger btn-sm"
+                    data-bs-toggle="modal"
+                    data-bs-target="#eliminarModal{{ cancion.id }}">
+                    Eliminar
+                    </button>
+
+                </td>
+                <div class="modal fade" id="eliminarModal{{ cancion.id }}" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Eliminar Canción</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        ¿Seguro que quieres eliminar <strong>{{ cancion.titulo }}</strong>?
+      </div>
+
+      <div class="modal-footer">
+
+        <form method="POST" action="{% url 'eliminar_cancion' cancion.id %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        </form>
+
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+        Cancelar
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+                <div class="modal fade" id="editarModal{{ cancion.id }}" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <form method="POST" action="{% url 'editar_cancion' cancion.id %}">
+      {% csrf_token %}
+
+      <div class="modal-header">
+        <h5 class="modal-title">Editar Canción</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <input type="text" name="titulo" value="{{ cancion.titulo }}" class="form-control mb-2">
+
+        <input type="text" name="artista" value="{{ cancion.artista }}" class="form-control mb-2">
+
+        <input type="text" name="album" value="{{ cancion.album }}" class="form-control mb-2">
+
+        <input type="text" name="genero" value="{{ cancion.genero }}" class="form-control mb-2">
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button type="submit" class="btn btn-success">
+        Guardar cambios
+        </button>
+
+        <button class="btn btn-secondary" data-bs-dismiss="modal">
+        Cancelar
+        </button>
+
+      </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+            </div>
+
+            {% empty %}
+
+            <p class="text-gray-500">
+                No hay canciones registradas.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

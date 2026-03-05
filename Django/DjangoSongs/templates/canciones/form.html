@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Formulario Canción{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+
+        <div class="card card-custom shadow p-4">
+
+            <h3 class="mb-4 text-success">🎵 Agregar / Editar Canción</h3>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.titulo.label_tag }}
+                    {{ form.titulo }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.artista.label_tag }}
+                    {{ form.artista }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.album.label_tag }}
+                    {{ form.album }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.genero.label_tag }}
+                    {{ form.genero }}
+                </div>
+
+                <div class="mb-3">
+                    {{ form.fecha_lanzamiento.label_tag }}
+                    {{ form.fecha_lanzamiento }}
+                </div>
+
+                <button type="submit" class="btn btn-green w-100">
+                    Guardar Canción
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
